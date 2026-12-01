@@ -1,53 +1,50 @@
-export type Role = 'customer' | 'seller' | 'admin';
-
 export interface User {
   id: number;
   name: string;
   email: string;
-  role: Role;
-  created_at: string;
+  role: 'CUSTOMER' | 'SELLER' | 'DELIVERY' | 'ADMIN';
+}
+
+export interface AuthResponse {
+  token: string;
+  type: string;
+  username: string;
+  roles: string[];
 }
 
 export interface Product {
   id: number;
-  seller_id: number;
   name: string;
   description: string;
-  category: string;
-  image_url: string;
-  price_cents: number;
-  currency: string;
+  priceCents: number;
   stock: number;
-  created_at: string;
-}
-
-export interface NewProduct {
-  name: string;
-  description: string;
-  category: string;
-  image_url: string;
-  price_cents: number;
-  stock: number;
-}
-
-export interface OrderItem {
-  product_id: number;
-  quantity: number;
-  unit_price_cents: number;
-}
-
-export interface Order {
-  id: number;
-  status: string;
-  total_cents: number;
-  currency: string;
-  items: OrderItem[];
-  created_at: string;
-}
-
-export interface ProductFilter {
-  q?: string;
   category?: string;
-  limit?: number;
-  offset?: number;
+  imageUrl?: string;
+}
+
+export interface FeeEstimateCommand {
+  pickupLatitude?: number;
+  pickupLongitude?: number;
+  deliveryLatitude?: number;
+  deliveryLongitude?: number;
+  deliveryAddress?: string;
+}
+
+export interface FeeEstimateResult {
+  feeCents: number;
+  currency: string;
+  distanceKm: number;
+}
+
+export interface DeliveryView {
+  id: number;
+  orderId: number;
+  deliveryAddress: string;
+  pickupLatitude?: number;
+  pickupLongitude?: number;
+  deliveryLatitude?: number;
+  deliveryLongitude?: number;
+  shippingFeeCents: number;
+  status: string;
+  createdAt: string;
 }
